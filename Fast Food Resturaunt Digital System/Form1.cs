@@ -12,7 +12,7 @@ namespace Fast_Food_Resturaunt_Digital_System
 {
     public partial class Form1 : Form
     {
-        private void ShowScreen(UserControl newScreen)
+        public void ShowScreen(UserControl newScreen)
         {
             foreach (Control ctrl in contentPnl.Controls)
             {
@@ -44,22 +44,26 @@ namespace Fast_Food_Resturaunt_Digital_System
 
         private void posBtn_Click(object sender, EventArgs e)
         {
-            ShowScreen(new POS());
+            POS child = new POS() { TopLevel = false, TopMost = true };
+            child.FormBorderStyle = FormBorderStyle.None;
+            contentPnl.Controls.Clear();
+            contentPnl.Controls.Add(child);
+            child.Show();
         }
 
         private void trsnBtn_Click(object sender, EventArgs e)
         {
-
+            ShowScreen(new Transactions());
         }
 
         private void anlyBtn_Click(object sender, EventArgs e)
         {
-
+            ShowScreen(new Analytics());
         }
 
         private void invBtn_Click(object sender, EventArgs e)
         {
-
+            ShowScreen(new Inventory());
         }
 
         private void pictureBox1_Click(object sender, EventArgs e)
