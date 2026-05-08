@@ -83,8 +83,20 @@
     <Compile Include="Analytics.Designer.cs">
       <DependentUpon>Analytics.cs</DependentUpon>
     </Compile>
-    <Compile Include="Checkout.cs">
+    <Compile Include="Cardpay.cs">
       <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Cardpay.Designer.cs">
+      <DependentUpon>Cardpay.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Cashpay.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Cashpay.Designer.cs">
+      <DependentUpon>Cashpay.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Checkout.cs">
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Checkout.Designer.cs">
       <DependentUpon>Checkout.cs</DependentUpon>
@@ -113,6 +125,12 @@
     <Compile Include="OrderBuilder.Designer.cs">
       <DependentUpon>OrderBuilder.cs</DependentUpon>
     </Compile>
+    <Compile Include="OrderPreview.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="OrderPreview.Designer.cs">
+      <DependentUpon>OrderPreview.cs</DependentUpon>
+    </Compile>
     <Compile Include="POS.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -136,6 +154,12 @@
     <EmbeddedResource Include="Analytics.resx">
       <DependentUpon>Analytics.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Cardpay.resx">
+      <DependentUpon>Cardpay.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Cashpay.resx">
+      <DependentUpon>Cashpay.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Checkout.resx">
       <DependentUpon>Checkout.cs</DependentUpon>
     </EmbeddedResource>
@@ -150,6 +174,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="OrderBuilder.resx">
       <DependentUpon>OrderBuilder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OrderPreview.resx">
+      <DependentUpon>OrderPreview.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="POS.resx">
       <DependentUpon>POS.cs</DependentUpon>
