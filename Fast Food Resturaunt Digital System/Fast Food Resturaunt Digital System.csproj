@@ -119,6 +119,7 @@
     <Compile Include="Inventory.Designer.cs">
       <DependentUpon>Inventory.cs</DependentUpon>
     </Compile>
+    <Compile Include="ItemModel.cs" />
     <Compile Include="OrderBuilder.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -194,6 +195,7 @@
       <DependentUpon>Transactions.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="packages.config" />
+    <None Include="product-catalogue.csv" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
