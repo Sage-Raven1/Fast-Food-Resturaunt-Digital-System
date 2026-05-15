@@ -36,6 +36,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Name = "Inventory";
             this.Size = new System.Drawing.Size(1185, 790);
+            this.Load += new System.EventHandler(this.Inventory_Load);
             this.ResumeLayout(false);
 
         }

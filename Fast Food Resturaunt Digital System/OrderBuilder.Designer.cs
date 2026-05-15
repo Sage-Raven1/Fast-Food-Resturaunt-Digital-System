@@ -28,40 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.CheckoutBtn = new System.Windows.Forms.Button();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.vScrollBar1 = new System.Windows.Forms.VScrollBar();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.panel2.SuspendLayout();
+            this.itemsDGV = new System.Windows.Forms.DataGridView();
+            this.orderDGV = new System.Windows.Forms.DataGridView();
+            ((System.ComponentModel.ISupportInitialize)(this.itemsDGV)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.orderDGV)).BeginInit();
             this.SuspendLayout();
-            // 
-            // CheckoutBtn
-            // 
-            this.CheckoutBtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.CheckoutBtn.Location = new System.Drawing.Point(10, 740);
-            this.CheckoutBtn.Name = "CheckoutBtn";
-            this.CheckoutBtn.Size = new System.Drawing.Size(280, 40);
-            this.CheckoutBtn.TabIndex = 0;
-            this.CheckoutBtn.Text = "button1";
-            this.CheckoutBtn.UseVisualStyleBackColor = true;
-            this.CheckoutBtn.Click += new System.EventHandler(this.CheckoutBtn_Click);
-            // 
-            // panel2
-            // 
-            this.panel2.BackColor = System.Drawing.SystemColors.ControlLight;
-            this.panel2.Controls.Add(this.vScrollBar1);
-            this.panel2.Controls.Add(this.CheckoutBtn);
-            this.panel2.Location = new System.Drawing.Point(885, 0);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(300, 790);
-            this.panel2.TabIndex = 7;
-            // 
-            // vScrollBar1
-            // 
-            this.vScrollBar1.Location = new System.Drawing.Point(-10, 40);
-            this.vScrollBar1.Name = "vScrollBar1";
-            this.vScrollBar1.Size = new System.Drawing.Size(10, 750);
-            this.vScrollBar1.TabIndex = 1;
             // 
             // panel1
             // 
@@ -71,24 +43,46 @@
             this.panel1.Size = new System.Drawing.Size(885, 40);
             this.panel1.TabIndex = 6;
             // 
+            // itemsDGV
+            // 
+            this.itemsDGV.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.itemsDGV.BackgroundColor = System.Drawing.SystemColors.ControlLight;
+            this.itemsDGV.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.itemsDGV.Location = new System.Drawing.Point(0, 40);
+            this.itemsDGV.Name = "itemsDGV";
+            this.itemsDGV.Size = new System.Drawing.Size(885, 750);
+            this.itemsDGV.TabIndex = 8;
+            // 
+            // orderDGV
+            // 
+            this.orderDGV.BackgroundColor = System.Drawing.SystemColors.Menu;
+            this.orderDGV.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.orderDGV.Dock = System.Windows.Forms.DockStyle.Right;
+            this.orderDGV.Location = new System.Drawing.Point(885, 0);
+            this.orderDGV.Name = "orderDGV";
+            this.orderDGV.Size = new System.Drawing.Size(300, 790);
+            this.orderDGV.TabIndex = 9;
+            // 
             // OrderBuilder
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.panel2);
+            this.Controls.Add(this.orderDGV);
+            this.Controls.Add(this.itemsDGV);
             this.Controls.Add(this.panel1);
             this.Name = "OrderBuilder";
             this.Size = new System.Drawing.Size(1185, 790);
-            this.panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.itemsDGV)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.orderDGV)).EndInit();
             this.ResumeLayout(false);
 
         }
 
         #endregion
-
-        private System.Windows.Forms.Button CheckoutBtn;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.VScrollBar vScrollBar1;
         private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.DataGridView itemsDGV;
+        private System.Windows.Forms.DataGridView orderDGV;
     }
 }
