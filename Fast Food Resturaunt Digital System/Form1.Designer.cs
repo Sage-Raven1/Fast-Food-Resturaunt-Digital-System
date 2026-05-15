@@ -46,8 +46,6 @@
             // 
             // pnlNav
             // 
-            this.pnlNav.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlNav.BackColor = System.Drawing.SystemColors.AppWorkspace;
             this.pnlNav.Controls.Add(this.NotifsBtn);
             this.pnlNav.Controls.Add(this.SettingsBtn);
@@ -58,16 +56,17 @@
             this.pnlNav.Controls.Add(this.trsnBtn);
             this.pnlNav.Controls.Add(this.posBtn);
             this.pnlNav.Controls.Add(this.homeBtn);
+            this.pnlNav.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlNav.Location = new System.Drawing.Point(0, 0);
             this.pnlNav.Name = "pnlNav";
-            this.pnlNav.Size = new System.Drawing.Size(1185, 75);
+            this.pnlNav.Size = new System.Drawing.Size(1184, 75);
             this.pnlNav.TabIndex = 0;
             this.pnlNav.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlNav_Paint);
             // 
             // NotifsBtn
             // 
             this.NotifsBtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.NotifsBtn.Location = new System.Drawing.Point(1010, 10);
+            this.NotifsBtn.Location = new System.Drawing.Point(1009, 10);
             this.NotifsBtn.Name = "NotifsBtn";
             this.NotifsBtn.Size = new System.Drawing.Size(50, 50);
             this.NotifsBtn.TabIndex = 8;
@@ -78,7 +77,7 @@
             // SettingsBtn
             // 
             this.SettingsBtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.SettingsBtn.Location = new System.Drawing.Point(1066, 10);
+            this.SettingsBtn.Location = new System.Drawing.Point(1065, 10);
             this.SettingsBtn.Name = "SettingsBtn";
             this.SettingsBtn.Size = new System.Drawing.Size(50, 50);
             this.SettingsBtn.TabIndex = 7;
@@ -89,7 +88,7 @@
             // pictureBox2
             // 
             this.pictureBox2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.pictureBox2.Location = new System.Drawing.Point(1122, 10);
+            this.pictureBox2.Location = new System.Drawing.Point(1121, 10);
             this.pictureBox2.Name = "pictureBox2";
             this.pictureBox2.Size = new System.Drawing.Size(50, 50);
             this.pictureBox2.TabIndex = 6;

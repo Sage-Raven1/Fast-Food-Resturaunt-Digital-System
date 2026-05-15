@@ -12,11 +12,11 @@ namespace Fast_Food_Resturaunt_Digital_System
 {
     public partial class Inventory : UserControl
     {
-        /* private BindingList<Product> _inventoryList = mew BindingList<product>();
-         * private BindingSource _bindingSource = new BindingSource();
-         * string filePath = "./product.csv";
-         * 
-         */
+         private BindingList<Item> _inventoryList = new BindingList<Item>();
+         private BindingSource _bindingSource = new BindingSource();
+         string filePath = "./product-catalogue.csv";
+         
+         
         public Inventory()
         {
             InitializeComponent();
@@ -24,14 +24,14 @@ namespace Fast_Food_Resturaunt_Digital_System
 
         private void Inventory_Load(object sender, EventArgs e)
         {
-        /*    var tempData = InventoryService.LoadFromCSV(filepath);
+            var tempData = InventoryService.LoadFromCSV(filePath);
             _inventoryList.Clear();
 
             foreach (var item in tempData)
             {
                 _inventoryList.Add(item);
             }
-        */
+        
         }
     }
 }
