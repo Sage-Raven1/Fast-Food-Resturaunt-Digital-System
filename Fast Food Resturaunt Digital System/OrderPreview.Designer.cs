@@ -34,7 +34,7 @@
             // 
             // cashBtn
             // 
-            this.cashBtn.Location = new System.Drawing.Point(478, 682);
+            this.cashBtn.Location = new System.Drawing.Point(445, 700);
             this.cashBtn.Name = "cashBtn";
             this.cashBtn.Size = new System.Drawing.Size(75, 23);
             this.cashBtn.TabIndex = 0;
@@ -44,7 +44,7 @@
             // 
             // cardBtn
             // 
-            this.cardBtn.Location = new System.Drawing.Point(346, 682);
+            this.cardBtn.Location = new System.Drawing.Point(345, 700);
             this.cardBtn.Name = "cardBtn";
             this.cardBtn.Size = new System.Drawing.Size(75, 23);
             this.cardBtn.TabIndex = 1;

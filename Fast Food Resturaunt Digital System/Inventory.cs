@@ -14,7 +14,7 @@ namespace Fast_Food_Resturaunt_Digital_System
     {
          private BindingList<Item> _inventoryList = new BindingList<Item>();
          private BindingSource _bindingSource = new BindingSource();
-         string filePath = "./product-catalogue.csv";
+         string filePath = "./ProductCatalogue.csv";
          
          
         public Inventory()

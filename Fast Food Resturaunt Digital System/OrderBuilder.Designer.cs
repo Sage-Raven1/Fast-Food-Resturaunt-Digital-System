@@ -31,6 +31,7 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.itemsDGV = new System.Windows.Forms.DataGridView();
             this.orderDGV = new System.Windows.Forms.DataGridView();
+            this.CheckoutBtn = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.itemsDGV)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.orderDGV)).BeginInit();
             this.SuspendLayout();
@@ -65,10 +66,21 @@
             this.orderDGV.Size = new System.Drawing.Size(300, 790);
             this.orderDGV.TabIndex = 9;
             // 
+            // CheckoutBtn
+            // 
+            this.CheckoutBtn.Location = new System.Drawing.Point(891, 736);
+            this.CheckoutBtn.Name = "CheckoutBtn";
+            this.CheckoutBtn.Size = new System.Drawing.Size(291, 51);
+            this.CheckoutBtn.TabIndex = 10;
+            this.CheckoutBtn.Text = "button1";
+            this.CheckoutBtn.UseVisualStyleBackColor = true;
+            this.CheckoutBtn.Click += new System.EventHandler(this.CheckoutBtn_Click);
+            // 
             // OrderBuilder
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.CheckoutBtn);
             this.Controls.Add(this.orderDGV);
             this.Controls.Add(this.itemsDGV);
             this.Controls.Add(this.panel1);
@@ -84,5 +96,6 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.DataGridView itemsDGV;
         private System.Windows.Forms.DataGridView orderDGV;
+        private System.Windows.Forms.Button CheckoutBtn;
     }
 }

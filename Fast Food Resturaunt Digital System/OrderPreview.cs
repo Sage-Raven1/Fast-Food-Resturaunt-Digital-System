@@ -28,7 +28,11 @@ namespace Fast_Food_Resturaunt_Digital_System
 
         private void cashBtn_Click(object sender, EventArgs e)
         {
-
+            Checkout MAIN = this.ParentForm as Checkout;
+            if (MAIN != null)
+            {
+                MAIN.ShowScreen(new Cashpay());
+            }
         }
     }
 }
