@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Fast_Food_Resturaunt_Digital_System
 {
-    internal class InventoryService
+    internal static class InventoryService
     {
         public static List<Item> LoadFromCSV(string filePath) 
         {

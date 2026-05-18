@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -15,6 +16,38 @@ namespace Fast_Food_Resturaunt_Digital_System
         public OrderBuilder()
         {
             InitializeComponent();
+            SetupPOS();
+        }
+
+        private BindingList<Item> _itemsDGV = new BindingList<Item>();
+        private BindingList<Item> _orderDGV = new BindingList<Item>();
+        private string _csvPath = "./ProductCatalogue.csv";
+
+        private void SetupPOS() //I'd like to change this system to make a gallery style view instead of a table, maybe only for the itemsDGV and not the orderDGV, but only if I have time
+                                //My thought is "have something that works first" then I can iterate on that
+        {
+            itemsDGV.ReadOnly = true;
+            itemsDGV.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            itemsDGV.MultiSelect = false;
+
+            orderDGV.ReadOnly = true;
+            orderDGV.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            orderDGV.MultiSelect = false;
+            
+            itemsDGV.AutoGenerateColumns = false;
+            itemsDGV.Columns.Clear();
+            itemsDGV.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "ProductID", HeaderText = "ID", Name = "IDCol", Width = 50});
+            itemsDGV.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "ProductName", HeaderText = "Name", Name = "NameCol", Width = 100 });
+
+            orderDGV.AutoGenerateColumns = false;
+            orderDGV.Columns.Clear();
+            orderDGV.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "ProductID", HeaderText = "ID", Width = 50});
+            orderDGV.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "ProdutName", HeaderText = "Name", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill});
+            orderDGV.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "UnitPrice", HeaderText = "Price", DefaultCellStyle = new DataGridViewCellStyle { Format = "C2" } });
+            orderDGV.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "Quantity", HeaderText = "Qty", Width = 50});
+
+            orderDGV.DataSource = _itemsDGV;
+            orderDGV.AllowDrop = true;
         }
 
         private void CheckoutBtn_Click(object sender, EventArgs e)
@@ -24,6 +57,58 @@ namespace Fast_Food_Resturaunt_Digital_System
             {
                 MAIN.CheckoutClicked(new Checkout());
             }
+        }
+
+        private void itemsDGV_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (itemsDGV.SelectedRows.Count > 0)
+            {
+                var item =
+                    (Item)itemsDGV.SelectedRows[0].DataBoundItem;
+                itemsDGV.DoDragDrop(item, DragDropEffects.Copy);
+            }
+        }
+
+        private void orderDGV_DragEnter(object sender, DragEventArgs e)
+        {
+            if (e.Data.GetDataPresent(typeof(Item)))
+                e.Effect = DragDropEffects.Copy;
+        }
+
+        private void orderDGV_DragDrop(object sender, DragEventArgs e)
+        {
+            Item droppedItem =
+                (Item)e.Data.GetData(typeof(Item));
+            AddItemToOrder(droppedItem);
+        }
+
+        private void AddItemToOrder(Item item)
+        {
+            var existingItem = _orderDGV.FirstOrDefault(i =>
+            i.ProductID == item.ProductID);
+            if (existingItem != null)
+            {
+                existingItem.UnitQuantity++;
+            }
+            else
+            {
+                _orderDGV.Add(new OrderItem
+                {
+                    ProductID = item.ProductID,
+                    ProductName = item.ProductName,
+                    UnitPrice = item.UnitPrice,
+                    ItemQuantity = 1
+                });
+            }
+
+            _orderDGV.ResetBindings();
+
+            UpdateTotal();
+        }
+        private void UpdateTotal()
+        {
+            decimal total = _orderDGV.Sum(i => i.SubTotal);
+            CheckoutBtn.Text = $"Checkout: ${total:F2}";
         }
     }
 }

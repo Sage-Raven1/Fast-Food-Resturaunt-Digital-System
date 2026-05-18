@@ -22,13 +22,5 @@ namespace Fast_Food_Resturaunt_Digital_System
             UnitPrice = price;
             UnitQuantity = quantity;
         }
-        public class Order
-        {
-            public string OrderNumber { get; set; }
-            public string Description { get; set; }
-            public DateTime OrderDate { get; set; }
-            public List<Item> Items { get; set; } = new List<Item>();
-            public decimal TotalAmount { get; set; }
-        }
     }
 }

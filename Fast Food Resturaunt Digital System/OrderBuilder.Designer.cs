@@ -46,15 +46,14 @@
             // 
             // itemsDGV
             // 
-            this.itemsDGV.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.itemsDGV.BackgroundColor = System.Drawing.SystemColors.ControlLight;
             this.itemsDGV.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.itemsDGV.Location = new System.Drawing.Point(0, 40);
+            this.itemsDGV.Dock = System.Windows.Forms.DockStyle.Left;
+            this.itemsDGV.Location = new System.Drawing.Point(0, 0);
             this.itemsDGV.Name = "itemsDGV";
-            this.itemsDGV.Size = new System.Drawing.Size(885, 750);
+            this.itemsDGV.Size = new System.Drawing.Size(885, 790);
             this.itemsDGV.TabIndex = 8;
+            this.itemsDGV.MouseDown += new System.Windows.Forms.MouseEventHandler(this.itemsDGV_MouseDown);
             // 
             // orderDGV
             // 
@@ -65,9 +64,12 @@
             this.orderDGV.Name = "orderDGV";
             this.orderDGV.Size = new System.Drawing.Size(300, 790);
             this.orderDGV.TabIndex = 9;
+            this.orderDGV.DragDrop += new System.Windows.Forms.DragEventHandler(this.orderDGV_DragDrop);
+            this.orderDGV.DragEnter += new System.Windows.Forms.DragEventHandler(this.orderDGV_DragEnter);
             // 
             // CheckoutBtn
             // 
+            this.CheckoutBtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.CheckoutBtn.Location = new System.Drawing.Point(891, 736);
             this.CheckoutBtn.Name = "CheckoutBtn";
             this.CheckoutBtn.Size = new System.Drawing.Size(291, 51);
