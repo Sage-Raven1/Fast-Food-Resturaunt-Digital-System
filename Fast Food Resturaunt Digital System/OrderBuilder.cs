@@ -20,7 +20,7 @@ namespace Fast_Food_Resturaunt_Digital_System
         }
 
         private BindingList<Item> _itemsDGV = new BindingList<Item>();
-        private BindingList<Item> _orderDGV = new BindingList<Item>();
+        private BindingList<OrderItem> _orderDGV = new BindingList<OrderItem>();
         private string _csvPath = "./ProductCatalogue.csv";
 
         private void SetupPOS() //I'd like to change this system to make a gallery style view instead of a table, maybe only for the itemsDGV and not the orderDGV, but only if I have time
@@ -63,9 +63,17 @@ namespace Fast_Food_Resturaunt_Digital_System
         {
             if (itemsDGV.SelectedRows.Count > 0)
             {
-                var item =
+                try
+                {
+                    var item =
                     (Item)itemsDGV.SelectedRows[0].DataBoundItem;
-                itemsDGV.DoDragDrop(item, DragDropEffects.Copy);
+                    itemsDGV.DoDragDrop(item, DragDropEffects.Copy);
+                }
+                catch(Exception ex)
+                {
+                    MessageBox.Show($"Error orccured: {ex.Message}");
+                    return;
+                }
             }
         }
 
@@ -88,16 +96,17 @@ namespace Fast_Food_Resturaunt_Digital_System
             i.ProductID == item.ProductID);
             if (existingItem != null)
             {
-                existingItem.UnitQuantity++;
+                existingItem.ItemQuantity++;
             }
             else
             {
-                _orderDGV.Add(new OrderItem
-                {
+                _orderDGV.Add(new OrderItem{
                     ProductID = item.ProductID,
                     ProductName = item.ProductName,
                     UnitPrice = item.UnitPrice,
-                    ItemQuantity = 1
+                    ItemQuantity = item.UnitQuantity,
+    
+
                 });
             }
 

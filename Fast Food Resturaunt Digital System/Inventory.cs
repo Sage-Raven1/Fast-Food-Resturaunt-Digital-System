@@ -20,6 +20,18 @@ namespace Fast_Food_Resturaunt_Digital_System
         public Inventory()
         {
             InitializeComponent();
+            SetupInv();
+        }
+
+        private BindingList<Item> _InventoryDGV = new BindingList<Item>();
+
+        private void SetupInv()
+        {
+            InventoryDGV.ReadOnly = true;
+            InventoryDGV.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            InventoryDGV.MultiSelect = false;
+
+            InventoryDGV.AutoGenerateColumns = true;
         }
 
         private void Inventory_Load(object sender, EventArgs e)
@@ -33,5 +45,6 @@ namespace Fast_Food_Resturaunt_Digital_System
             }
         
         }
+
     }
 }
