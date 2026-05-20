@@ -30,10 +30,11 @@
         {
             this.InventoryDGV = new System.Windows.Forms.DataGridView();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.UpdateBtn = new System.Windows.Forms.Button();
             this.SaveBtn = new System.Windows.Forms.Button();
             this.DeleteGb = new System.Windows.Forms.GroupBox();
-            this.textBox5 = new System.Windows.Forms.TextBox();
-            this.button5 = new System.Windows.Forms.Button();
+            this.DeleteTxtbox = new System.Windows.Forms.TextBox();
+            this.DeleteBtn = new System.Windows.Forms.Button();
             this.AddBtn = new System.Windows.Forms.Button();
             this.ItemDetailsGb = new System.Windows.Forms.GroupBox();
             this.ClearBtn = new System.Windows.Forms.Button();
@@ -45,7 +46,6 @@
             this.Namelbl = new System.Windows.Forms.Label();
             this.IDlbl = new System.Windows.Forms.Label();
             this.IDTxtbox = new System.Windows.Forms.TextBox();
-            this.UpdateBtn = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.InventoryDGV)).BeginInit();
             this.panel1.SuspendLayout();
             this.DeleteGb.SuspendLayout();
@@ -54,9 +54,11 @@
             // 
             // InventoryDGV
             // 
+            this.InventoryDGV.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.InventoryDGV.BackgroundColor = System.Drawing.SystemColors.ControlLight;
             this.InventoryDGV.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.InventoryDGV.Dock = System.Windows.Forms.DockStyle.Right;
             this.InventoryDGV.Location = new System.Drawing.Point(200, 0);
             this.InventoryDGV.Name = "InventoryDGV";
             this.InventoryDGV.Size = new System.Drawing.Size(985, 790);
@@ -77,41 +79,54 @@
             this.panel1.Size = new System.Drawing.Size(200, 790);
             this.panel1.TabIndex = 1;
             // 
+            // UpdateBtn
+            // 
+            this.UpdateBtn.Location = new System.Drawing.Point(115, 170);
+            this.UpdateBtn.Name = "UpdateBtn";
+            this.UpdateBtn.Size = new System.Drawing.Size(75, 30);
+            this.UpdateBtn.TabIndex = 5;
+            this.UpdateBtn.Text = "Update";
+            this.UpdateBtn.UseVisualStyleBackColor = true;
+            this.UpdateBtn.Click += new System.EventHandler(this.UpdateBtn_Click);
+            // 
             // SaveBtn
             // 
-            this.SaveBtn.Location = new System.Drawing.Point(30, 400);
+            this.SaveBtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.SaveBtn.Location = new System.Drawing.Point(30, 740);
             this.SaveBtn.Name = "SaveBtn";
             this.SaveBtn.Size = new System.Drawing.Size(140, 30);
             this.SaveBtn.TabIndex = 4;
-            this.SaveBtn.Text = "button4";
+            this.SaveBtn.Text = "Save Changes";
             this.SaveBtn.UseVisualStyleBackColor = true;
+            this.SaveBtn.Click += new System.EventHandler(this.SaveBtn_Click);
             // 
             // DeleteGb
             // 
-            this.DeleteGb.Controls.Add(this.textBox5);
-            this.DeleteGb.Controls.Add(this.button5);
+            this.DeleteGb.Controls.Add(this.DeleteTxtbox);
+            this.DeleteGb.Controls.Add(this.DeleteBtn);
             this.DeleteGb.Location = new System.Drawing.Point(10, 205);
             this.DeleteGb.Name = "DeleteGb";
             this.DeleteGb.Size = new System.Drawing.Size(180, 100);
             this.DeleteGb.TabIndex = 3;
             this.DeleteGb.TabStop = false;
-            this.DeleteGb.Text = "groupBox2";
+            this.DeleteGb.Text = "Delete product with ID/Name:";
             // 
-            // textBox5
+            // DeleteTxtbox
             // 
-            this.textBox5.Location = new System.Drawing.Point(40, 30);
-            this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new System.Drawing.Size(100, 20);
-            this.textBox5.TabIndex = 1;
+            this.DeleteTxtbox.Location = new System.Drawing.Point(40, 30);
+            this.DeleteTxtbox.Name = "DeleteTxtbox";
+            this.DeleteTxtbox.Size = new System.Drawing.Size(100, 20);
+            this.DeleteTxtbox.TabIndex = 1;
             // 
-            // button5
+            // DeleteBtn
             // 
-            this.button5.Location = new System.Drawing.Point(40, 60);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(100, 30);
-            this.button5.TabIndex = 0;
-            this.button5.Text = "button5";
-            this.button5.UseVisualStyleBackColor = true;
+            this.DeleteBtn.Location = new System.Drawing.Point(40, 60);
+            this.DeleteBtn.Name = "DeleteBtn";
+            this.DeleteBtn.Size = new System.Drawing.Size(100, 30);
+            this.DeleteBtn.TabIndex = 0;
+            this.DeleteBtn.Text = "Delete";
+            this.DeleteBtn.UseVisualStyleBackColor = true;
+            this.DeleteBtn.Click += new System.EventHandler(this.DeleteBtn_Click);
             // 
             // AddBtn
             // 
@@ -119,8 +134,9 @@
             this.AddBtn.Name = "AddBtn";
             this.AddBtn.Size = new System.Drawing.Size(75, 30);
             this.AddBtn.TabIndex = 1;
-            this.AddBtn.Text = "button2";
+            this.AddBtn.Text = "Add";
             this.AddBtn.UseVisualStyleBackColor = true;
+            this.AddBtn.Click += new System.EventHandler(this.AddBtn_Click);
             // 
             // ItemDetailsGb
             // 
@@ -138,7 +154,7 @@
             this.ItemDetailsGb.Size = new System.Drawing.Size(180, 150);
             this.ItemDetailsGb.TabIndex = 0;
             this.ItemDetailsGb.TabStop = false;
-            this.ItemDetailsGb.Text = "groupBox1";
+            this.ItemDetailsGb.Text = "Item Details";
             // 
             // ClearBtn
             // 
@@ -146,8 +162,9 @@
             this.ClearBtn.Name = "ClearBtn";
             this.ClearBtn.Size = new System.Drawing.Size(130, 30);
             this.ClearBtn.TabIndex = 8;
-            this.ClearBtn.Text = "button1";
+            this.ClearBtn.Text = "Clear";
             this.ClearBtn.UseVisualStyleBackColor = true;
+            this.ClearBtn.Click += new System.EventHandler(this.ClearBtn_Click);
             // 
             // QtyTxtbox
             // 
@@ -161,18 +178,18 @@
             this.Qtylbl.AutoSize = true;
             this.Qtylbl.Location = new System.Drawing.Point(10, 92);
             this.Qtylbl.Name = "Qtylbl";
-            this.Qtylbl.Size = new System.Drawing.Size(35, 13);
+            this.Qtylbl.Size = new System.Drawing.Size(46, 13);
             this.Qtylbl.TabIndex = 6;
-            this.Qtylbl.Text = "label3";
+            this.Qtylbl.Text = "Quantity";
             // 
             // Pricelbl
             // 
             this.Pricelbl.AutoSize = true;
             this.Pricelbl.Location = new System.Drawing.Point(10, 68);
             this.Pricelbl.Name = "Pricelbl";
-            this.Pricelbl.Size = new System.Drawing.Size(35, 13);
+            this.Pricelbl.Size = new System.Drawing.Size(31, 13);
             this.Pricelbl.TabIndex = 5;
-            this.Pricelbl.Text = "label4";
+            this.Pricelbl.Text = "Price";
             // 
             // PriceTxtbox
             // 
@@ -195,16 +212,16 @@
             this.Namelbl.Name = "Namelbl";
             this.Namelbl.Size = new System.Drawing.Size(35, 13);
             this.Namelbl.TabIndex = 2;
-            this.Namelbl.Text = "label2";
+            this.Namelbl.Text = "Name";
             // 
             // IDlbl
             // 
             this.IDlbl.AutoSize = true;
             this.IDlbl.Location = new System.Drawing.Point(10, 18);
             this.IDlbl.Name = "IDlbl";
-            this.IDlbl.Size = new System.Drawing.Size(35, 13);
+            this.IDlbl.Size = new System.Drawing.Size(18, 13);
             this.IDlbl.TabIndex = 1;
-            this.IDlbl.Text = "label1";
+            this.IDlbl.Text = "ID";
             // 
             // IDTxtbox
             // 
@@ -212,15 +229,6 @@
             this.IDTxtbox.Name = "IDTxtbox";
             this.IDTxtbox.Size = new System.Drawing.Size(100, 20);
             this.IDTxtbox.TabIndex = 0;
-            // 
-            // UpdateBtn
-            // 
-            this.UpdateBtn.Location = new System.Drawing.Point(115, 170);
-            this.UpdateBtn.Name = "UpdateBtn";
-            this.UpdateBtn.Size = new System.Drawing.Size(75, 30);
-            this.UpdateBtn.TabIndex = 5;
-            this.UpdateBtn.Text = "button1";
-            this.UpdateBtn.UseVisualStyleBackColor = true;
             // 
             // Inventory
             // 
@@ -247,8 +255,8 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Button SaveBtn;
         private System.Windows.Forms.GroupBox DeleteGb;
-        private System.Windows.Forms.TextBox textBox5;
-        private System.Windows.Forms.Button button5;
+        private System.Windows.Forms.TextBox DeleteTxtbox;
+        private System.Windows.Forms.Button DeleteBtn;
         private System.Windows.Forms.Button AddBtn;
         private System.Windows.Forms.GroupBox ItemDetailsGb;
         private System.Windows.Forms.Button ClearBtn;

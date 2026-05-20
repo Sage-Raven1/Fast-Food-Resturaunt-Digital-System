@@ -106,7 +106,7 @@
             // 
             // invBtn
             // 
-            this.invBtn.Location = new System.Drawing.Point(544, 10);
+            this.invBtn.Location = new System.Drawing.Point(330, 10);
             this.invBtn.Name = "invBtn";
             this.invBtn.Size = new System.Drawing.Size(100, 55);
             this.invBtn.TabIndex = 4;
@@ -116,7 +116,7 @@
             // 
             // anlyBtn
             // 
-            this.anlyBtn.Location = new System.Drawing.Point(438, 10);
+            this.anlyBtn.Location = new System.Drawing.Point(435, 10);
             this.anlyBtn.Name = "anlyBtn";
             this.anlyBtn.Size = new System.Drawing.Size(100, 55);
             this.anlyBtn.TabIndex = 3;
@@ -126,7 +126,7 @@
             // 
             // trsnBtn
             // 
-            this.trsnBtn.Location = new System.Drawing.Point(332, 10);
+            this.trsnBtn.Location = new System.Drawing.Point(540, 10);
             this.trsnBtn.Name = "trsnBtn";
             this.trsnBtn.Size = new System.Drawing.Size(100, 55);
             this.trsnBtn.TabIndex = 2;
@@ -136,7 +136,7 @@
             // 
             // posBtn
             // 
-            this.posBtn.Location = new System.Drawing.Point(226, 10);
+            this.posBtn.Location = new System.Drawing.Point(225, 10);
             this.posBtn.Name = "posBtn";
             this.posBtn.Size = new System.Drawing.Size(100, 55);
             this.posBtn.TabIndex = 1;

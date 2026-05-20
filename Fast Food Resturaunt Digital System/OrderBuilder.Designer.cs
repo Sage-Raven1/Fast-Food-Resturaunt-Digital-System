@@ -46,9 +46,11 @@
             // 
             // itemsDGV
             // 
+            this.itemsDGV.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.itemsDGV.BackgroundColor = System.Drawing.SystemColors.ControlLight;
             this.itemsDGV.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.itemsDGV.Dock = System.Windows.Forms.DockStyle.Left;
             this.itemsDGV.Location = new System.Drawing.Point(0, 0);
             this.itemsDGV.Name = "itemsDGV";
             this.itemsDGV.Size = new System.Drawing.Size(885, 790);
@@ -57,9 +59,10 @@
             // 
             // orderDGV
             // 
+            this.orderDGV.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.orderDGV.BackgroundColor = System.Drawing.SystemColors.Menu;
             this.orderDGV.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.orderDGV.Dock = System.Windows.Forms.DockStyle.Right;
             this.orderDGV.Location = new System.Drawing.Point(885, 0);
             this.orderDGV.Name = "orderDGV";
             this.orderDGV.Size = new System.Drawing.Size(300, 790);
@@ -70,7 +73,7 @@
             // CheckoutBtn
             // 
             this.CheckoutBtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.CheckoutBtn.Location = new System.Drawing.Point(891, 736);
+            this.CheckoutBtn.Location = new System.Drawing.Point(890, 735);
             this.CheckoutBtn.Name = "CheckoutBtn";
             this.CheckoutBtn.Size = new System.Drawing.Size(291, 51);
             this.CheckoutBtn.TabIndex = 10;
