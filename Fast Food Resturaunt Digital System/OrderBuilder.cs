@@ -21,11 +21,24 @@ namespace Fast_Food_Resturaunt_Digital_System
 
         private BindingList<Item> _itemsDGV = new BindingList<Item>();
         private BindingList<OrderItem> _orderDGV = new BindingList<OrderItem>();
-        private string _csvPath = "./ProductCatalogue.csv";
+        private string csvPath = "./ProductCatalogue.csv";
+
 
         private void SetupPOS() //I'd like to change this system to make a gallery style view instead of a table, maybe only for the itemsDGV and not the orderDGV, but only if I have time
                                 //My thought is "have something that works first" then I can iterate on that
         {
+            string path = csvPath;
+
+            var tempData = InventoryService.LoadFromCSV(path);
+            _itemsDGV.Clear();
+
+            foreach (var item in tempData)
+            {
+                _itemsDGV.Add(item);
+            }
+            itemsDGV.DataSource = _itemsDGV;
+
+
             itemsDGV.ReadOnly = true;
             itemsDGV.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             itemsDGV.MultiSelect = false;
@@ -44,9 +57,9 @@ namespace Fast_Food_Resturaunt_Digital_System
             orderDGV.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "ProductID", HeaderText = "ID", Width = 50});
             orderDGV.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "ProdutName", HeaderText = "Name", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill});
             orderDGV.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "UnitPrice", HeaderText = "Price", DefaultCellStyle = new DataGridViewCellStyle { Format = "C2" } });
-            orderDGV.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "Quantity", HeaderText = "Qty", Width = 50});
+            orderDGV.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "ItemQuantity", HeaderText = "Qty", Width = 50});
 
-            orderDGV.DataSource = _itemsDGV;
+            orderDGV.DataSource = _orderDGV;
             orderDGV.AllowDrop = true;
         }
 
@@ -96,7 +109,7 @@ namespace Fast_Food_Resturaunt_Digital_System
             i.ProductID == item.ProductID);
             if (existingItem != null)
             {
-                existingItem.ItemQuantity++;
+                    existingItem.ItemQuantity++;
             }
             else
             {
