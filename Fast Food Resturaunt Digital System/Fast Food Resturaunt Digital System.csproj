@@ -104,6 +104,12 @@
     <Compile Include="Checkout.Designer.cs">
       <DependentUpon>Checkout.cs</DependentUpon>
     </Compile>
+    <Compile Include="DiscountPopup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DiscountPopup.Designer.cs">
+      <DependentUpon>DiscountPopup.cs</DependentUpon>
+    </Compile>
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>

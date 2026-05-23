@@ -8,6 +8,7 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 
 namespace Fast_Food_Resturaunt_Digital_System
 {
@@ -22,7 +23,7 @@ namespace Fast_Food_Resturaunt_Digital_System
         private BindingList<Item> _itemsDGV = new BindingList<Item>();
         private BindingList<OrderItem> _orderDGV = new BindingList<OrderItem>();
         private string csvPath = "./ProductCatalogue.csv";
-
+        
 
         private void SetupPOS() //I'd like to change this system to make a gallery style view instead of a table, maybe only for the itemsDGV and not the orderDGV, but only if I have time
                                 //My thought is "have something that works first" then I can iterate on that
@@ -65,11 +66,20 @@ namespace Fast_Food_Resturaunt_Digital_System
 
         private void CheckoutBtn_Click(object sender, EventArgs e)
         {
-            POS MAIN = this.ParentForm as POS;
-            if (MAIN != null)
+            decimal total = _orderDGV.Sum(i => i.SubTotal);
+            if (total > 0)
             {
-                MAIN.CheckoutClicked(new Checkout());
+                POS MAIN = this.ParentForm as POS;
+                if (MAIN != null)
+                {
+                    MAIN.CheckoutClicked(new Checkout());
+                }
             }
+            else
+            {
+                MessageBox.Show("Items must be present in the order to checkout");
+            }
+            
         }
 
         private void itemsDGV_MouseDown(object sender, MouseEventArgs e)
@@ -117,7 +127,7 @@ namespace Fast_Food_Resturaunt_Digital_System
                     ProductID = item.ProductID,
                     ProductName = item.ProductName,
                     UnitPrice = item.UnitPrice,
-                    ItemQuantity = item.UnitQuantity,
+                    ItemQuantity = item.UnitQuantity + 1,
     
 
                 });
@@ -127,10 +137,24 @@ namespace Fast_Food_Resturaunt_Digital_System
 
             UpdateTotal();
         }
-        private void UpdateTotal()
+        public void UpdateTotal()
         {
             decimal total = _orderDGV.Sum(i => i.SubTotal);
             CheckoutBtn.Text = $"Checkout: ${total:F2}";
+        }
+
+        public void DiscountBtn_Click(object sender, EventArgs e)
+        {
+            var discountPopup = new DiscountPopup();
+            discountPopup.FormBorderStyle = FormBorderStyle.None;
+            //discountPopup.StartPosition = this
+            discountPopup.Show(this);
+        }
+
+        private void ClearBtn_Click(object sender, EventArgs e)
+        {
+            _orderDGV.Clear();
+            UpdateTotal();
         }
     }
 }

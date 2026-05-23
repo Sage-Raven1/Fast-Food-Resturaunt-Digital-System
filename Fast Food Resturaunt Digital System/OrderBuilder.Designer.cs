@@ -32,6 +32,8 @@
             this.itemsDGV = new System.Windows.Forms.DataGridView();
             this.orderDGV = new System.Windows.Forms.DataGridView();
             this.CheckoutBtn = new System.Windows.Forms.Button();
+            this.DiscountBtn = new System.Windows.Forms.Button();
+            this.ClearBtn = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.itemsDGV)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.orderDGV)).BeginInit();
             this.SuspendLayout();
@@ -59,13 +61,12 @@
             // 
             // orderDGV
             // 
-            this.orderDGV.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.orderDGV.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.orderDGV.BackgroundColor = System.Drawing.SystemColors.Menu;
             this.orderDGV.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.orderDGV.Location = new System.Drawing.Point(885, 0);
+            this.orderDGV.Location = new System.Drawing.Point(885, 46);
             this.orderDGV.Name = "orderDGV";
-            this.orderDGV.Size = new System.Drawing.Size(300, 790);
+            this.orderDGV.Size = new System.Drawing.Size(300, 750);
             this.orderDGV.TabIndex = 9;
             this.orderDGV.DragDrop += new System.Windows.Forms.DragEventHandler(this.orderDGV_DragDrop);
             this.orderDGV.DragEnter += new System.Windows.Forms.DragEventHandler(this.orderDGV_DragEnter);
@@ -77,14 +78,36 @@
             this.CheckoutBtn.Name = "CheckoutBtn";
             this.CheckoutBtn.Size = new System.Drawing.Size(291, 51);
             this.CheckoutBtn.TabIndex = 10;
-            this.CheckoutBtn.Text = "button1";
+            this.CheckoutBtn.Text = "Checkout: Nothing selected";
             this.CheckoutBtn.UseVisualStyleBackColor = true;
             this.CheckoutBtn.Click += new System.EventHandler(this.CheckoutBtn_Click);
+            // 
+            // DiscountBtn
+            // 
+            this.DiscountBtn.Location = new System.Drawing.Point(890, 5);
+            this.DiscountBtn.Name = "DiscountBtn";
+            this.DiscountBtn.Size = new System.Drawing.Size(140, 35);
+            this.DiscountBtn.TabIndex = 11;
+            this.DiscountBtn.Text = "Add Discount";
+            this.DiscountBtn.UseVisualStyleBackColor = true;
+            this.DiscountBtn.Click += new System.EventHandler(this.DiscountBtn_Click);
+            // 
+            // ClearBtn
+            // 
+            this.ClearBtn.Location = new System.Drawing.Point(1040, 5);
+            this.ClearBtn.Name = "ClearBtn";
+            this.ClearBtn.Size = new System.Drawing.Size(140, 35);
+            this.ClearBtn.TabIndex = 12;
+            this.ClearBtn.Text = "Clear Order";
+            this.ClearBtn.UseVisualStyleBackColor = true;
+            this.ClearBtn.Click += new System.EventHandler(this.ClearBtn_Click);
             // 
             // OrderBuilder
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.ClearBtn);
+            this.Controls.Add(this.DiscountBtn);
             this.Controls.Add(this.CheckoutBtn);
             this.Controls.Add(this.orderDGV);
             this.Controls.Add(this.itemsDGV);
@@ -102,5 +125,7 @@
         private System.Windows.Forms.DataGridView itemsDGV;
         private System.Windows.Forms.DataGridView orderDGV;
         private System.Windows.Forms.Button CheckoutBtn;
+        private System.Windows.Forms.Button DiscountBtn;
+        private System.Windows.Forms.Button ClearBtn;
     }
 }

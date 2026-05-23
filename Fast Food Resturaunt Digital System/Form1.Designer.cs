@@ -83,6 +83,7 @@
             this.SettingsBtn.TabIndex = 7;
             this.SettingsBtn.Text = "button1";
             this.SettingsBtn.UseVisualStyleBackColor = true;
+            this.SettingsBtn.UseWaitCursor = true;
             this.SettingsBtn.Click += new System.EventHandler(this.SettingsBtn_Click);
             // 
             // pictureBox2

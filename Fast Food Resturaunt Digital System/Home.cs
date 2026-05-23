@@ -16,5 +16,10 @@ namespace Fast_Food_Resturaunt_Digital_System
         {
             InitializeComponent();
         }
+
+        private void GreetingLbl_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
