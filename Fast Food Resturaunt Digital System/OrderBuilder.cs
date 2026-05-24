@@ -23,7 +23,6 @@ namespace Fast_Food_Resturaunt_Digital_System
         private BindingList<Item> _itemsDGV = new BindingList<Item>();
         private BindingList<OrderItem> _orderDGV = new BindingList<OrderItem>();
         private string csvPath = "./ProductCatalogue.csv";
-        
 
         private void SetupPOS() //I'd like to change this system to make a gallery style view instead of a table, maybe only for the itemsDGV and not the orderDGV, but only if I have time
                                 //My thought is "have something that works first" then I can iterate on that
@@ -145,15 +144,35 @@ namespace Fast_Food_Resturaunt_Digital_System
 
         public void DiscountBtn_Click(object sender, EventArgs e)
         {
-            var discountPopup = new DiscountPopup();
+            /* var discountPopup = new DiscountPopup();
             discountPopup.FormBorderStyle = FormBorderStyle.None;
-            //discountPopup.StartPosition = this
-            discountPopup.Show(this);
+            discountPopup.Show(this); */
+
+            DiscountPopup.Visible = true;
         }
 
         private void ClearBtn_Click(object sender, EventArgs e)
         {
             _orderDGV.Clear();
+            UpdateTotal();
+        }
+
+        private void DiscountPopupClose(object sender, EventArgs e)
+        {
+            DiscountPopup.Visible = false;
+        }
+
+        private void DiscountConfirm_Click(object sender, EventArgs e)
+        {
+            int amount = 0;
+            int.TryParse(DiscountAmount.Text, out amount);
+            DiscountPopup.Visible = false;
+            _orderDGV.Add(new OrderItem { 
+                ProductID = 9900 + amount, 
+                ProductName = $"{amount}% Discount", 
+                ItemQuantity = 1, 
+                UnitPrice = _orderDGV.Sum(i => i.SubTotal) * -amount / 100
+            });
             UpdateTotal();
         }
     }

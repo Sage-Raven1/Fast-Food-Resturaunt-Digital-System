@@ -34,8 +34,15 @@
             this.CheckoutBtn = new System.Windows.Forms.Button();
             this.DiscountBtn = new System.Windows.Forms.Button();
             this.ClearBtn = new System.Windows.Forms.Button();
+            this.DiscountPopup = new System.Windows.Forms.ToolStripContainer();
+            this.DiscountMenu1 = new System.Windows.Forms.ToolStrip();
+            this.DiscountAmount = new System.Windows.Forms.ToolStripComboBox();
+            this.DiscountConfirm = new System.Windows.Forms.ToolStripButton();
             ((System.ComponentModel.ISupportInitialize)(this.itemsDGV)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.orderDGV)).BeginInit();
+            this.DiscountPopup.ContentPanel.SuspendLayout();
+            this.DiscountPopup.SuspendLayout();
+            this.DiscountMenu1.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -102,10 +109,66 @@
             this.ClearBtn.UseVisualStyleBackColor = true;
             this.ClearBtn.Click += new System.EventHandler(this.ClearBtn_Click);
             // 
+            // DiscountPopup
+            // 
+            this.DiscountPopup.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            // 
+            // DiscountPopup.ContentPanel
+            // 
+            this.DiscountPopup.ContentPanel.Controls.Add(this.DiscountMenu1);
+            this.DiscountPopup.ContentPanel.Cursor = System.Windows.Forms.Cursors.Default;
+            this.DiscountPopup.ContentPanel.Size = new System.Drawing.Size(150, 50);
+            this.DiscountPopup.Location = new System.Drawing.Point(890, 5);
+            this.DiscountPopup.Name = "DiscountPopup";
+            this.DiscountPopup.Size = new System.Drawing.Size(150, 50);
+            this.DiscountPopup.TabIndex = 13;
+            this.DiscountPopup.Text = "toolStripContainer1";
+            // 
+            // DiscountPopup.TopToolStripPanel
+            // 
+            this.DiscountPopup.TopToolStripPanel.RendererChanged += new System.EventHandler(this.DiscountBtn_Click);
+            this.DiscountPopup.Visible = false;
+            this.DiscountPopup.Leave += new System.EventHandler(this.DiscountPopupClose);
+            // 
+            // DiscountMenu1
+            // 
+            this.DiscountMenu1.Dock = System.Windows.Forms.DockStyle.None;
+            this.DiscountMenu1.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
+            this.DiscountMenu1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.DiscountAmount,
+            this.DiscountConfirm});
+            this.DiscountMenu1.Location = new System.Drawing.Point(0, 0);
+            this.DiscountMenu1.Name = "DiscountMenu1";
+            this.DiscountMenu1.Size = new System.Drawing.Size(149, 25);
+            this.DiscountMenu1.TabIndex = 0;
+            this.DiscountMenu1.Text = "toolStrip1";
+            // 
+            // DiscountAmount
+            // 
+            this.DiscountAmount.Items.AddRange(new object[] {
+            "5",
+            "10",
+            "25",
+            "50",
+            "75"});
+            this.DiscountAmount.Name = "DiscountAmount";
+            this.DiscountAmount.Size = new System.Drawing.Size(121, 25);
+            // 
+            // DiscountConfirm
+            // 
+            this.DiscountConfirm.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.DiscountConfirm.Image = global::Fast_Food_Resturaunt_Digital_System.Properties.Resources.check_4787_32;
+            this.DiscountConfirm.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.DiscountConfirm.Name = "DiscountConfirm";
+            this.DiscountConfirm.Size = new System.Drawing.Size(23, 22);
+            this.DiscountConfirm.Text = "toolStripButton1";
+            this.DiscountConfirm.Click += new System.EventHandler(this.DiscountConfirm_Click);
+            // 
             // OrderBuilder
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.DiscountPopup);
             this.Controls.Add(this.ClearBtn);
             this.Controls.Add(this.DiscountBtn);
             this.Controls.Add(this.CheckoutBtn);
@@ -116,6 +179,12 @@
             this.Size = new System.Drawing.Size(1185, 790);
             ((System.ComponentModel.ISupportInitialize)(this.itemsDGV)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.orderDGV)).EndInit();
+            this.DiscountPopup.ContentPanel.ResumeLayout(false);
+            this.DiscountPopup.ContentPanel.PerformLayout();
+            this.DiscountPopup.ResumeLayout(false);
+            this.DiscountPopup.PerformLayout();
+            this.DiscountMenu1.ResumeLayout(false);
+            this.DiscountMenu1.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -127,5 +196,9 @@
         private System.Windows.Forms.Button CheckoutBtn;
         private System.Windows.Forms.Button DiscountBtn;
         private System.Windows.Forms.Button ClearBtn;
+        private System.Windows.Forms.ToolStripContainer DiscountPopup;
+        private System.Windows.Forms.ToolStrip DiscountMenu1;
+        private System.Windows.Forms.ToolStripButton DiscountConfirm;
+        private System.Windows.Forms.ToolStripComboBox DiscountAmount;
     }
 }
