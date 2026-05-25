@@ -263,7 +263,7 @@ namespace Fast_Food_Resturaunt_Digital_System
             var rows = orderDGV.SelectedRows;
             if (rows.Count > 0)
             {
-                orderDGV.Rows.Remove(orderDGV.SelectedRows[0]);
+                orderDGV.Rows.Remove(orderDGV.SelectedRows[rows.Count]);
                 _orderDGV.ResetBindings();
                 UpdateTotal();
                 UpdateDiscount();
