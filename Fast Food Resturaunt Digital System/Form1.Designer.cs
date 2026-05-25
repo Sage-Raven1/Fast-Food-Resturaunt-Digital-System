@@ -41,7 +41,7 @@
             this.homeBtn = new System.Windows.Forms.Button();
             this.contentPnl = new System.Windows.Forms.Panel();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.contextMenuStrip2 = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.orderDGVrclickMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.toolStripContainer1 = new System.Windows.Forms.ToolStripContainer();
             this.pnlNav.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
@@ -177,10 +177,10 @@
             this.contextMenuStrip1.Name = "contextMenuStrip1";
             this.contextMenuStrip1.Size = new System.Drawing.Size(61, 4);
             // 
-            // contextMenuStrip2
+            // orderDGVrclickMenu
             // 
-            this.contextMenuStrip2.Name = "contextMenuStrip2";
-            this.contextMenuStrip2.Size = new System.Drawing.Size(61, 4);
+            this.orderDGVrclickMenu.Name = "orderDGVrclickMenu";
+            this.orderDGVrclickMenu.Size = new System.Drawing.Size(61, 4);
             // 
             // toolStripContainer1
             // 
@@ -233,7 +233,7 @@
         private System.Windows.Forms.Button SettingsBtn;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
-        private System.Windows.Forms.ContextMenuStrip contextMenuStrip2;
+        private System.Windows.Forms.ContextMenuStrip orderDGVrclickMenu;
         private System.Windows.Forms.ToolStripContainer toolStripContainer1;
     }
 }

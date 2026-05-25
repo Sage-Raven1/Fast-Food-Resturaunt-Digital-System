@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.components = new System.ComponentModel.Container();
             this.itemsDGV = new System.Windows.Forms.DataGridView();
             this.orderDGV = new System.Windows.Forms.DataGridView();
             this.CheckoutBtn = new System.Windows.Forms.Button();
@@ -38,20 +38,21 @@
             this.DiscountMenu1 = new System.Windows.Forms.ToolStrip();
             this.DiscountAmount = new System.Windows.Forms.ToolStripComboBox();
             this.DiscountConfirm = new System.Windows.Forms.ToolStripButton();
+            this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.toolStripTextBox1 = new System.Windows.Forms.ToolStripTextBox();
+            this.orderDGVrclickMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.orderDGVrclickDelete = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            this.orderDGVrclickChangeQty = new System.Windows.Forms.ToolStripMenuItem();
+            this.orderDGVrclickQtyBox = new System.Windows.Forms.ToolStripTextBox();
             ((System.ComponentModel.ISupportInitialize)(this.itemsDGV)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.orderDGV)).BeginInit();
             this.DiscountPopup.ContentPanel.SuspendLayout();
             this.DiscountPopup.SuspendLayout();
             this.DiscountMenu1.SuspendLayout();
+            this.contextMenuStrip1.SuspendLayout();
+            this.orderDGVrclickMenu.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // panel1
-            // 
-            this.panel1.BackColor = System.Drawing.SystemColors.ControlDark;
-            this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(885, 40);
-            this.panel1.TabIndex = 6;
             // 
             // itemsDGV
             // 
@@ -71,12 +72,14 @@
             this.orderDGV.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.orderDGV.BackgroundColor = System.Drawing.SystemColors.Menu;
             this.orderDGV.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.orderDGV.ContextMenuStrip = this.orderDGVrclickMenu;
             this.orderDGV.Location = new System.Drawing.Point(885, 46);
             this.orderDGV.Name = "orderDGV";
             this.orderDGV.Size = new System.Drawing.Size(300, 750);
             this.orderDGV.TabIndex = 9;
             this.orderDGV.DragDrop += new System.Windows.Forms.DragEventHandler(this.orderDGV_DragDrop);
             this.orderDGV.DragEnter += new System.Windows.Forms.DragEventHandler(this.orderDGV_DragEnter);
+            this.orderDGV.MouseClick += new System.Windows.Forms.MouseEventHandler(this.orderDGV_MouseDown);
             // 
             // CheckoutBtn
             // 
@@ -117,7 +120,7 @@
             // 
             this.DiscountPopup.ContentPanel.Controls.Add(this.DiscountMenu1);
             this.DiscountPopup.ContentPanel.Cursor = System.Windows.Forms.Cursors.Default;
-            this.DiscountPopup.ContentPanel.Size = new System.Drawing.Size(150, 50);
+            this.DiscountPopup.ContentPanel.Size = new System.Drawing.Size(150, 25);
             this.DiscountPopup.Location = new System.Drawing.Point(890, 5);
             this.DiscountPopup.Name = "DiscountPopup";
             this.DiscountPopup.Size = new System.Drawing.Size(150, 50);
@@ -164,6 +167,51 @@
             this.DiscountConfirm.Text = "toolStripButton1";
             this.DiscountConfirm.Click += new System.EventHandler(this.DiscountConfirm_Click);
             // 
+            // contextMenuStrip1
+            // 
+            this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripTextBox1});
+            this.contextMenuStrip1.Name = "contextMenuStrip1";
+            this.contextMenuStrip1.Size = new System.Drawing.Size(161, 29);
+            // 
+            // toolStripTextBox1
+            // 
+            this.toolStripTextBox1.Name = "toolStripTextBox1";
+            this.toolStripTextBox1.Size = new System.Drawing.Size(100, 23);
+            // 
+            // orderDGVrclickMenu
+            // 
+            this.orderDGVrclickMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.orderDGVrclickDelete,
+            this.toolStripSeparator1,
+            this.orderDGVrclickChangeQty,
+            this.orderDGVrclickQtyBox});
+            this.orderDGVrclickMenu.Name = "orderDGVrclickMenu";
+            this.orderDGVrclickMenu.Size = new System.Drawing.Size(165, 79);
+            // 
+            // orderDGVrclickDelete
+            // 
+            this.orderDGVrclickDelete.Name = "orderDGVrclickDelete";
+            this.orderDGVrclickDelete.Size = new System.Drawing.Size(180, 22);
+            this.orderDGVrclickDelete.Text = "Delete";
+            // 
+            // toolStripSeparator1
+            // 
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new System.Drawing.Size(177, 6);
+            // 
+            // orderDGVrclickChangeQty
+            // 
+            this.orderDGVrclickChangeQty.Name = "orderDGVrclickChangeQty";
+            this.orderDGVrclickChangeQty.Size = new System.Drawing.Size(180, 22);
+            this.orderDGVrclickChangeQty.Text = "Change Quantity";
+            // 
+            // orderDGVrclickQtyBox
+            // 
+            this.orderDGVrclickQtyBox.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.orderDGVrclickQtyBox.Name = "orderDGVrclickQtyBox";
+            this.orderDGVrclickQtyBox.Size = new System.Drawing.Size(100, 23);
+            // 
             // OrderBuilder
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -172,9 +220,8 @@
             this.Controls.Add(this.ClearBtn);
             this.Controls.Add(this.DiscountBtn);
             this.Controls.Add(this.CheckoutBtn);
-            this.Controls.Add(this.orderDGV);
             this.Controls.Add(this.itemsDGV);
-            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.orderDGV);
             this.Name = "OrderBuilder";
             this.Size = new System.Drawing.Size(1185, 790);
             ((System.ComponentModel.ISupportInitialize)(this.itemsDGV)).EndInit();
@@ -185,12 +232,15 @@
             this.DiscountPopup.PerformLayout();
             this.DiscountMenu1.ResumeLayout(false);
             this.DiscountMenu1.PerformLayout();
+            this.contextMenuStrip1.ResumeLayout(false);
+            this.contextMenuStrip1.PerformLayout();
+            this.orderDGVrclickMenu.ResumeLayout(false);
+            this.orderDGVrclickMenu.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
-        private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.DataGridView itemsDGV;
         private System.Windows.Forms.DataGridView orderDGV;
         private System.Windows.Forms.Button CheckoutBtn;
@@ -200,5 +250,12 @@
         private System.Windows.Forms.ToolStrip DiscountMenu1;
         private System.Windows.Forms.ToolStripButton DiscountConfirm;
         private System.Windows.Forms.ToolStripComboBox DiscountAmount;
+        private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
+        private System.Windows.Forms.ToolStripTextBox toolStripTextBox1;
+        private System.Windows.Forms.ContextMenuStrip orderDGVrclickMenu;
+        private System.Windows.Forms.ToolStripMenuItem orderDGVrclickDelete;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
+        private System.Windows.Forms.ToolStripMenuItem orderDGVrclickChangeQty;
+        private System.Windows.Forms.ToolStripTextBox orderDGVrclickQtyBox;
     }
 }

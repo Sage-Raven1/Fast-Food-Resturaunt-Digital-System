@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Linq;
 using System.Net.Http.Headers;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
@@ -110,6 +111,7 @@ namespace Fast_Food_Resturaunt_Digital_System
             Item droppedItem =
                 (Item)e.Data.GetData(typeof(Item));
             AddItemToOrder(droppedItem);
+            UpdateDiscount();
         }
 
         private void AddItemToOrder(Item item)
@@ -164,16 +166,117 @@ namespace Fast_Food_Resturaunt_Digital_System
 
         private void DiscountConfirm_Click(object sender, EventArgs e)
         {
+            var discountToChange = _orderDGV.FirstOrDefault(p => p.ProductID == 9999);
             int amount = 0;
             int.TryParse(DiscountAmount.Text, out amount);
             DiscountPopup.Visible = false;
-            _orderDGV.Add(new OrderItem { 
-                ProductID = 9900 + amount, 
-                ProductName = $"{amount}% Discount", 
-                ItemQuantity = 1, 
-                UnitPrice = _orderDGV.Sum(i => i.SubTotal) * -amount / 100
-            });
-            UpdateTotal();
+
+            {   if (Regex.IsMatch(DiscountAmount.Text, @"^[0-9 ]+$"))
+                {
+                    amount = Math.Min(0, Math.Max(0, 100));
+                if (discountToChange != null)
+                    {
+                        _orderDGV.Remove(discountToChange);
+                        _orderDGV.Add(new OrderItem
+                        {
+                            ProductID = 9999,
+                            ProductName = $"{amount}% Discount",
+                            ItemQuantity = 1,
+                            UnitPrice = _orderDGV.Sum(i => i.SubTotal) * -amount / 100
+                        });
+                        UpdateTotal();
+                    }
+                    else
+                    {
+                        amount = Math.Min(0, Math.Max(0, 100));
+                        _orderDGV.Add(new OrderItem
+                        {
+                            ProductID = 9999,
+                            ProductName = $"{amount}% Discount",
+                            ItemQuantity = 1,
+                            UnitPrice = _orderDGV.Sum(i => i.SubTotal) * -amount / 100
+                        });
+                        UpdateTotal();
+                    }
+                }
+                else
+                {
+                    if (discountToChange == null)
+                    {
+                        return;
+                    }
+                    else
+                    {
+                        MessageBox.Show("Discount percentage must be a valid positive number, with no special characters");
+                    }
+                }
+            }
+        }
+
+        private void UpdateDiscount()
+        {
+            var discountToChange = _orderDGV.FirstOrDefault(p => p.ProductID == 9999);
+            int amount = 0;
+            int.TryParse(DiscountAmount.Text, out amount);
+            DiscountPopup.Visible = false;
+
+            {
+                if (discountToChange != null && Regex.IsMatch(DiscountAmount.Text, @"^[0-9 ]+$"))
+                {
+                    amount = Math.Min(0, Math.Max(0, 100));
+                    _orderDGV.Remove(discountToChange);
+                    _orderDGV.Add(new OrderItem
+                    {
+                        ProductID = 9999,
+                        ProductName = $"{amount}% Discount",
+                        ItemQuantity = 1,
+                        UnitPrice = _orderDGV.Sum(i => i.SubTotal) * -amount / 100
+                    });
+                    UpdateTotal();
+                }
+                else
+                {
+                    if (discountToChange == null)
+                    {
+                        return;
+                    }
+                    else
+                    {
+                        MessageBox.Show("Discount percentage must be a valid positive number, with no special characters");
+                    }
+                }
+                
+
+            }
+        }
+
+        private void orderDGV_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                ContextMenu m = new ContextMenu();
+                m.MenuItems.Add(new MenuItem("Delete"));
+            }
+        }
+        private void orderDGVrclickDelete_MouseDown(object sender, MouseEventArgs e)
+        {
+            var rows = orderDGV.SelectedRows;
+            if (rows.Count > 0)
+            {
+                orderDGV.Rows.Remove(orderDGV.SelectedRows[0]);
+                _orderDGV.ResetBindings();
+                UpdateTotal();
+                UpdateDiscount();
+            }
+            else
+            {
+                MessageBox.Show("Please select rows to delete");
+            }
+
+        }
+        private void orderDGVrclickChangeQty_MouseDown(object sender, MouseEventArgs e)
+        {
+
         }
     }
 }
