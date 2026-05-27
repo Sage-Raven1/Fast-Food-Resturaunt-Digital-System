@@ -173,7 +173,7 @@ namespace Fast_Food_Resturaunt_Digital_System
 
             {   if (Regex.IsMatch(DiscountAmount.Text, @"^[0-9 ]+$"))
                 {
-                    amount = Math.Min(0, Math.Max(0, 100));
+                    amount = Math.Min(Math.Max(amount, 100), 100);
                 if (discountToChange != null)
                     {
                         _orderDGV.Remove(discountToChange);
@@ -188,7 +188,7 @@ namespace Fast_Food_Resturaunt_Digital_System
                     }
                     else
                     {
-                        amount = Math.Min(0, Math.Max(0, 100));
+                        amount = Math.Min(Math.Max(amount, 100), 100);
                         _orderDGV.Add(new OrderItem
                         {
                             ProductID = 9999,
@@ -223,7 +223,7 @@ namespace Fast_Food_Resturaunt_Digital_System
             {
                 if (discountToChange != null && Regex.IsMatch(DiscountAmount.Text, @"^[0-9 ]+$"))
                 {
-                    amount = Math.Min(0, Math.Max(0, 100));
+                    amount = Math.Min(Math.Max(amount, 100), 100);
                     _orderDGV.Remove(discountToChange);
                     _orderDGV.Add(new OrderItem
                     {
